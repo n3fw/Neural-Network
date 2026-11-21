@@ -54,6 +54,60 @@ class CNN:
             loss = self.loss
         )
 
+    def build_model_residual(self, mismatch: bool = True):
+        if len(self.layers) < 2:
+            print("ERROR::NOT::ENOUGH::LAYERS::SPECIFIED")
+            return
+        if self.shape == () or 0 in self.shape:
+            print("ERROR::INVALID::INPUT_SHAPE")
+            return
+        if self.opt == "" or self.metrics == [] or self.loss == "":
+            print("ERROR::INVALID::COMPILATION::OPTIONS")
+            return
+
+        inputs = keras.layers.Input(shape=self.shape)
+        x = inputs
+        shortcut = inputs  # Mémorise l'entrée du groupe de blocs en cours
+        block_has_conv = False
+
+        for i, layer in enumerate(self.layers):
+            is_pooling = isinstance(layer, (keras.layers.MaxPooling2D, keras.layers.AveragePooling2D, keras.layers.GlobalAveragePooling2D))
+
+            # Si on atteint un Pooling après un groupe convolutif, on ferme le bloc résiduel avant de réduire la taille
+            if is_pooling and block_has_conv:
+                if x.shape[1:] == shortcut.shape[1:]:
+                    x = keras.layers.add([x, shortcut])
+                elif mismatch and len(x.shape) == 4:
+                    proj = keras.layers.Conv2D(x.shape[-1], (1, 1), padding="same", use_bias=False)(shortcut)
+                    x = keras.layers.add([x, proj])
+                x = keras.layers.Activation("relu")(x)
+                block_has_conv = False
+
+            # Si c'est la dernière Conv2D avant un Pooling, on retire son activation pour l'appliquer APRÈS le add
+            next_is_pooling = (i + 1 < len(self.layers)) and isinstance(
+                self.layers[i + 1],
+                (keras.layers.MaxPooling2D, keras.layers.AveragePooling2D, keras.layers.GlobalAveragePooling2D)
+            )
+
+            if isinstance(layer, keras.layers.Conv2D):
+                block_has_conv = True
+                if next_is_pooling and hasattr(layer, "activation"):
+                    layer.activation = keras.activations.linear
+                x = layer(x)
+            else:
+                x = layer(x)
+
+            # Après un Pooling, on réinitialise le point de départ du prochain groupe résiduel
+            if is_pooling:
+                shortcut = x
+
+        self.model = keras.models.Model(inputs=inputs, outputs=x)
+        self.model.compile(
+            optimizer=self.opt,
+            metrics=self.metrics,
+            loss=self.loss
+        )
+
     def model_summary(self):
         if self.model == None:
             print("The model wasn't built yet")
@@ -79,3 +133,6 @@ class CNN:
         print("Metrics:", self.metrics)
         print("Loss:", self.loss)
         print("Optimizer:", self.opt)
+
+    def save_model(self, filename: str | None = "model.keras"):
+        self.model.save(filename)
