@@ -90,6 +90,8 @@ class CNN:
             )
 
             if isinstance(layer, keras.layers.Conv2D):
+                if not block_has_conv:
+                    shortcut = x
                 block_has_conv = True
                 if next_is_pooling and hasattr(layer, "activation"):
                     layer.activation = keras.activations.linear

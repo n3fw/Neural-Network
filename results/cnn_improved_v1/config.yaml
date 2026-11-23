@@ -1,0 +1,14 @@
+model: cnn_improved
+build: sequential
+layers: ['RandomFlip', 'RandomRotation', 'RandomZoom', 'Conv2D', 'BatchNormalization', 'Conv2D', 'BatchNormalization', 'MaxPooling2D', 'Conv2D', 'BatchNormalization', 'Conv2D', 'BatchNormalization', 'MaxPooling2D', 'Conv2D', 'BatchNormalization', 'Conv2D', 'BatchNormalization', 'MaxPooling2D', 'Conv2D', 'BatchNormalization', 'Conv2D', 'BatchNormalization', 'MaxPooling2D', 'GlobalAveragePooling2D', 'Dense', 'Dropout', 'Dense']
+img_size: 96
+normalisation: mean / std of the train set
+n_images: 4317
+split: 70 / 15 / 15 stratified, random_state 42
+optimizer: adam
+learning_rate: 0.001
+loss: sparse_categorical_crossentropy
+batch_size: 32
+max_epochs: 60
+epochs_done: unknown (loaded from model2.keras)
+callbacks: EarlyStopping(val_loss, patience 10, restore best) + ReduceLROnPlateau(val_loss, factor 0.5, patience 4)
