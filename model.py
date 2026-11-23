@@ -67,9 +67,10 @@ class CNN:
             x_train,
             y_train,
             x_test,
-            y_test 
+            y_test,
+            callbacks = None
         ):
-        history = self.model.fit(x_train, y_train, batch_size = batch_size, epochs = epochs, validation_data = (x_test, y_test))
+        history = self.model.fit(x_train, y_train, batch_size = batch_size, epochs = epochs, validation_data = (x_test, y_test), callbacks = callbacks)
         return history.history
 
     def predict_model(self, data):
