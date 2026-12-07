@@ -1,6 +1,3 @@
 # Python cache
 __pycache__/
 .ipynb_checkpoints/
-
-# Copies of the duplicate images (rebuilt at each run of notebooks/sea_animals_cnn.ipynb)
-data/duplicates/
