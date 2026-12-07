@@ -10,8 +10,9 @@ Neural-Network/
 │   └── duplicates/            copies of the duplicate images found by the notebook (rebuilt at each run, not a class)
 ├── src/
 │   └── model.py               CNN class (sequential and residual models)
-├── notebooks/
-│   └── sea_animals_cnn.ipynb  data analysis, cleaning, training, model choice and final test
+├── notebook/
+│   └── sea_animals_cnn(1).ipynb  data analysis, cleaning, training, model choice and final test
+│   └── hyperparameter_search.ipynb choice of hyperparameter
 ├── results/
 │   └── <model>_v<n>/          one folder per model tried
 │       ├── weights/           model.keras (full model, reload with keras.models.load_model)
@@ -20,7 +21,7 @@ Neural-Network/
 │       ├── valid_output.json  validation loss, accuracy, accuracy per class, confusion matrix (used for the choices)
 │       ├── test_output.json   the same on the test set (written only at the end, for the final report)
 │       └── config.yaml        parameters used for the training
-├── presentation/
+├── Presentation/
 │   └── NeuralNetworks.pptx    slides of the project
 ├── archive/
 │   ├── test.ipynb             first tries of a residual CNN (no longer runs: model.py moved to src/)
