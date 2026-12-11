@@ -1,0 +1,3 @@
+model: cnn_improved_sgd
+optimizer: SGD, learning_rate 0.01, momentum 0.9
+seed: 42

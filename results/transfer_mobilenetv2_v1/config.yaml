@@ -4,13 +4,13 @@ base: MobileNetV2, ImageNet weights, include_top False
 layers: ['RandomFlip', 'RandomRotation', 'RandomZoom', 'Rescaling', 'Functional', 'GlobalAveragePooling2D', 'Dropout', 'Dense']
 img_size: 160
 normalisation: Rescaling to [-1, 1] inside the model
-n_images: 4317
+n_images: 4281
 split: 70 / 15 / 15 stratified, random_state 42
 optimizer: adam
 loss: sparse_categorical_crossentropy
 batch_size: 32
 phase1: base frozen, learning_rate 0.001, max_epochs 20
-phase1_epochs_done: 16
+phase1_epochs_done: 12
 phase2: last 30 layers of the base unfrozen (BatchNorm frozen), learning_rate 0.00001, max_epochs 20
-phase2_epochs_done: 15
+phase2_epochs_done: 16
 callbacks: EarlyStopping(val_loss, patience 5, restore best) + ReduceLROnPlateau(val_loss, factor 0.5, patience 2)

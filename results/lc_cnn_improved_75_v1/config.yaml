@@ -1,0 +1,3 @@
+model: lc_cnn_improved_75
+share: 0.75
+seed: 42

@@ -1,0 +1,4 @@
+model: transfer_mobilenetv2_96
+img_size: 96
+settings: same as part 3
+seed: 42

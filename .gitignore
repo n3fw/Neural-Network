@@ -1,3 +1,9 @@
 # Python cache
 __pycache__/
 .ipynb_checkpoints/
+
+# personal files, not shared
+archive/
+
+# PowerPoint lock files
+~$*

@@ -1,0 +1,3 @@
+model: cnn_improved_oversampling
+data: every image kept, small classes completed with random copies
+seed: 42
